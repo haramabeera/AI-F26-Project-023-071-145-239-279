@@ -12,9 +12,9 @@
 
 ## Idea
 
-**One sentence:** [To be completed by the assigned member]
+**One sentence:** A Research Paper Discovery & Recommendation Agent that searches the free arXiv API for academic research papers based on user-provided topics and keywords, then filters and ranks the most relevant results.
 
-**Who uses it and why:** [To be completed by the assigned member]
+**Who uses it and why:** Students, researchers, and university teachers can use this agent to discover relevant academic papers without manually searching through hundreds of research publications. It saves time by collecting papers and recommending those that best match the user's research interests.
 
 ## Agent Design
 
