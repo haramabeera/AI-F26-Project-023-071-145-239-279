@@ -36,12 +36,31 @@
 
 ## Constraints Check
 
-[To be completed by the assigned member]
+- [x] The project is a real agent with Perceive, Decide, and Act stages.
+- [x] The agent has at least three working parts.
+- [x] The project uses local Python.
+- [x] The project does not depend on n8n, Zapier, Make, or GitHub Actions.
+- [x] No paid API key is required because arXiv provides a free API.
+- [x] Dependencies will be listed in requirements.txt.
+- [x] A README will explain installation and execution.
+- [x] The project can be demonstrated within five minutes.
 
 ## Plan
 
-[To be completed by the assigned member]
+| Milestone | Goal | Owner |
+|---|---|---|
+| 1 | Project setup and arXiv API data collection | Haram |
+| 2 | Data processing, cleaning, and duplicate detection | Talha |
+| 3 | Keyword relevance scoring and filtering | Fazeel |
+| 4 | Paper ranking and Markdown report generation | Usman |
+| 5 | Testing, README, requirements, and final demonstration | Nida and all members |
 
 ## Risks
 
-[To be completed by the assigned member]
+| Risk | Possible Solution |
+|---|---|
+| arXiv API may be unavailable | Keep a small sample dataset for testing |
+| Relevant papers may be missed | Search using multiple keywords and check both titles and abstracts |
+| Too many or too few results may be returned | Allow the user to set a maximum number of results and use a relevance threshold |
+| API responses may take time | Limit the number of requested papers and handle errors properly |
+| Limited development time | Complete the core agent workflow before adding optional improvements |
