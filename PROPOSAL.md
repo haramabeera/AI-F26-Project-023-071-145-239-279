@@ -111,7 +111,7 @@ python -m unittest test_processor -v
 - [x] The project does not depend on n8n, Zapier, Make, or GitHub Actions.
 - [x] No paid API key is required because arXiv provides a free API.
 - [x] Project dependencies are listed in requirements.txt.
-- [x] A README will explain installation and execution.
+- [x] The README explains installation and execution.
 - [x] The project can be demonstrated within five minutes.
 
 ## Implementation Plan and Progress
