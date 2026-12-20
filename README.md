@@ -48,6 +48,7 @@ AI-F26-Project-023-071-145-239-279/
 │
 ├── test_processor.py
 ├── requirements.txt
+├── .gitignore
 ├── README.md
 └── PROPOSAL.md
 ```
