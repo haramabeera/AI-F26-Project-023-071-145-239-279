@@ -53,21 +53,56 @@ flowchart TD
 
 | Tool / Library | Purpose |
 |---|---|
-| Python | Main programming language for developing the agent |
-| Requests | Sending HTTP requests to the arXiv API |
-| arXiv API | Retrieving academic research paper information |
-| Pandas | Organizing and processing paper data |
-| Regular Expressions (re) | Cleaning and matching text and keywords |
-| argparse | Accepting user input through command-line arguments |
-| Markdown | Generating a readable research paper report |
+| Python 3 | Main programming language |
+| arxiv Python library | Communicating with the arXiv API and retrieving research papers |
+| arXiv API | Providing academic research paper information |
+| Regular Expressions (re) | Supporting text processing and keyword matching |
+| Logging | Recording application information and errors |
+| unittest | Testing the paper-processing component |
+| Markdown | Generating structured research reports |
+
+The project uses the `arxiv` Python package, with its dependencies managed through `requirements.txt`.
 
 
-**How to run it:**
+## How to Run
+
+### 1. Install Dependencies
+
 ```bash
-pip install -r requirements.txt
-python main.py --topic "machine learning" --keywords "deep learning, neural networks" --max-results 20
+python -m pip install -r requirements.txt
 ```
-The project will run locally using Python. Its dependencies will be listed in requirements.txt.
+
+### 2. Run the Application
+
+From the project root directory, execute:
+
+```bash
+python -m src.main
+```
+
+### 3. Enter Research Requirements
+
+The application interactively asks the user to enter:
+
+- Research topic
+- Comma-separated keywords
+- Maximum number of papers to retrieve
+
+For example:
+
+```text
+Research Topic: Machine Learning
+Keywords (comma-separated): networks, deep learning, classification
+Maximum papers to retrieve (default 20): 10
+```
+
+The agent retrieves papers from arXiv, processes and ranks them, displays recommendations, and saves a Markdown report in the `reports/` directory.
+
+### 4. Run Automated Tests
+
+```bash
+python -m unittest test_processor -v
+```
 
 ## Constraints Check
 
@@ -80,15 +115,19 @@ The project will run locally using Python. Its dependencies will be listed in re
 - [x] A README will explain installation and execution.
 - [x] The project can be demonstrated within five minutes.
 
-## Plan
+## Implementation Plan and Progress
 
-| Milestone | Goal | Owner |
+| Milestone | Work Completed | Status |
 |---|---|---|
-| 1 | Project setup and arXiv API data collection | Haram |
-| 2 | Data processing, cleaning, and duplicate detection | Talha |
-| 3 | Keyword relevance scoring and filtering | Fazeel |
-| 4 | Paper ranking and Markdown report generation | Usman |
-| 5 | Testing, README, requirements, and final demonstration | Nida and all members |
+| 1 | Project setup and arXiv API integration | Completed |
+| 2 | Paper processing, text analysis, and duplicate detection | Completed |
+| 3 | Keyword-based relevance scoring | Completed |
+| 4 | Paper ranking and Markdown report generation | Completed |
+| 5 | Unit testing, README documentation, requirements, and integration | Completed |
+
+**Implementation and integration:** Haram Abeera.
+
+The core project implementation, integration, testing, and documentation were completed by Haram Abeera.
 
 ## Risks
 
