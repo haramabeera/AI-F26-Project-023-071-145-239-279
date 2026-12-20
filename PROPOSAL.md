@@ -13,24 +13,24 @@
 
 ## Idea
 
-**One sentence:** A Research Paper Discovery & Recommendation Agent that searches the free arXiv API for academic research papers based on user-provided topics and keywords, then filters and ranks the most relevant results.
+**One sentence:** A Research Paper Discovery & Recommendation Agent that searches the free arXiv API for academic research papers based on user-provided topics and keywords, then ranks the most relevant results.
 
 **Who uses it and why:** Students, researchers, and university teachers can use this agent to discover relevant academic papers without manually searching through hundreds of research publications. It saves time by collecting papers and recommending those that best match the user's research interests.
-
 
 ## Agent Design
 
 **What it perceives (input):**
 
-The agent receives a research topic, a list of keywords, and the maximum number of papers requested by the user through command-line arguments. It uses the arXiv API to retrieve research papers and collects information such as paper titles, abstracts, authors, publication dates, and unique arXiv IDs.
+The agent interactively receives a research topic, a list of keywords, and the maximum number of papers requested by the user through the command line. It connects to the arXiv API to retrieve research papers and collects information such as paper titles, abstracts, authors, publication dates, and unique arXiv IDs.
 
 **How it decides:**
 
-The agent processes the retrieved papers by cleaning the text and removing duplicate entries using their unique arXiv IDs. It then calculates a relevance score for each paper by checking how frequently the user's keywords appear in its title and abstract. Matches in the title receive a higher weight than matches in the abstract. Based on these scores, the agent filters and ranks the papers to identify the most relevant research publications.
+The agent processes the retrieved papers by examining their titles and abstracts and removing duplicate entries using their unique arXiv IDs. It calculates a keyword-based relevance score for each paper by checking for matches between the user's keywords and the paper information. The papers are then ranked according to their relevance scores, with higher-scoring papers appearing first.
 
 **What it does (output / action):**
 
-The agent generates a structured Markdown report containing the recommended papers, their titles, authors, publication dates, abstracts, arXiv links, relevance scores, and brief reasons for their recommendations. It saves the report locally so users can review the selected research papers later.
+The agent displays ranked research paper recommendations in the terminal and generates a structured Markdown report containing paper titles, authors, publication dates, abstracts, arXiv links, relevance scores, and matched keywords. It saves the report locally in the `reports/` directory so users can review the results later.
+
 
 ### Diagram
 
@@ -38,14 +38,13 @@ The agent generates a structured Markdown report containing the recommended pape
 flowchart TD
     A["User enters research topic, keywords, and result limit"] --> B["Perceive: Fetch papers using arXiv API"]
     B --> C["Extract titles, abstracts, authors, dates, and IDs"]
-    C --> D["Clean and process paper information"]
+    C --> D["Decide: Process paper information"]
     D --> E["Remove duplicate papers"]
-    E --> F["Decide: Calculate keyword relevance scores"]
-    F --> G["Filter and rank relevant papers"]
-    G --> H{"Relevant papers found?"}
-    H -->|Yes| I["Act: Generate Markdown research report"]
+    E --> F["Calculate keyword-based relevance scores"]
+    F --> G["Rank papers by relevance"]
+    G --> H["Act: Display ranked recommendations"]
+    H --> I["Generate Markdown research report"]
     I --> J["Save report locally"]
-    H -->|No| K["Display a no relevant papers message"]
 ```
 
 
@@ -111,7 +110,7 @@ python -m unittest test_processor -v
 - [x] The project uses local Python.
 - [x] The project does not depend on n8n, Zapier, Make, or GitHub Actions.
 - [x] No paid API key is required because arXiv provides a free API.
-- [x] Dependencies will be listed in requirements.txt.
+- [x] Project dependencies are listed in requirements.txt.
 - [x] A README will explain installation and execution.
 - [x] The project can be demonstrated within five minutes.
 
@@ -135,6 +134,6 @@ The core project implementation, integration, testing, and documentation were co
 |---|---|
 | arXiv API may be unavailable | Keep a small sample dataset for testing |
 | Relevant papers may be missed | Search using multiple keywords and check both titles and abstracts |
-| Too many or too few results may be returned | Allow the user to set a maximum number of results and use a relevance threshold |
+| Too many or too few results may be returned | Allow the user to set a maximum number of results and refine searches using multiple keywords |
 | API responses may take time | Limit the number of requested papers and handle errors properly |
 | Limited development time | Complete the core agent workflow before adding optional improvements |
